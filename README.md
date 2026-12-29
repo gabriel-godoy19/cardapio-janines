@@ -24,7 +24,7 @@ O cliente pode editar o texto antes de enviar. Confira os valores antes de confi
 ## Próxima etapa: agente de IA 24h
 O que já está pronto para ele:
 - `cardapio.js` é a fonte única de itens, preços e horários.
-- Todo pedido chega no mesmo formato, com um código.
+- Todo pedido chega no mesmo formato.
 
 O que faltará: conta na API oficial do WhatsApp (Meta), um servidor sempre ligado que receba as mensagens, e o agente. Prazos de retirada e sinal também estão no `cardapio.js`. Regras recomendadas: recalcular o total pelo cardápio, nunca inventar item ou desconto, e passar para uma pessoa em reclamação, alergia ou problema de pagamento.
 

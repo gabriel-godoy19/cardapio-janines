@@ -28,12 +28,11 @@ const tot=(i,ops,q)=>Math.round(unit(i,ops)*q/(i.un==='cento'?100:1));
 /* ---------- memória no aparelho do cliente ---------- */
 const CH='cardapio-v2';
 let mem={};try{mem=JSON.parse(localStorage.getItem(CH))||{}}catch{}
-const cli=mem.cli||{};let cod=mem.cod||novoCod();
+const cli=mem.cli||{};
 // Descarta da sacola o que saiu do cardápio ou mudou de opções.
 let sac=(mem.sac||[]).filter(l=>{const i=itens.get(l.id);return i&&!i.esgotado&&vale(i,l.qtd)&&valido(i,l.ops)});
 function valido(i,ops){const g=grupos(i);return Object.keys(ops).every(n=>g.some(x=>x.nome===n))&&g.every(x=>{const e=ops[x.nome]||[];return e.length>=x.min&&e.length<=x.max&&e.every(n=>x.itens.some(o=>o.nome===n))})}
-function novoCod(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>a[Math.random()*a.length|0]).join('')}
-const salva=()=>{try{localStorage.setItem(CH,JSON.stringify({sac,cli,cod}))}catch{}};
+const salva=()=>{try{localStorage.setItem(CH,JSON.stringify({sac,cli}))}catch{}};
 
 /* ---------- datas, no relógio da loja ---------- */
 const ROT=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -120,15 +119,21 @@ const valor=s=>{s=String(s||'').replace(/[^\d.,]/g,'');if(!s)return 0;if(s.inclu
 const total=()=>sac.reduce((s,l)=>s+tot(itens.get(l.id),l.ops,l.qtd),0);
 function sinal(){const S=C.sinal,t=total();if(!S||!(t>cent(S.acimaDe)||sac.some(l=>itens.get(l.id).pessoas>=S.pessoas)))return'';
   return S.percentual?`${din(Math.round(t*S.percentual/100))} (${S.percentual}%)`:'valor a combinar'}
-function texto(){const t=[`*Pedido ${cod}*`,`Cliente: ${limpo(cli.cNome)}`,'','*Itens*'];
-  for(const l of sac){const i=itens.get(l.id);t.push(`${i.un?quanto(i,l.qtd):l.qtd+'x'} ${i.cheio} - ${din(tot(i,l.ops,l.qtd))}`);
-    if(i.leva)t.push('   Leva: '+Object.entries(i.leva).map(([k,v])=>`${v} ${LEVA[k][1]}`).join(', '));
-    for(const [g,e] of Object.entries(l.ops))t.push(`   ${g}: ${e.join(', ')}`);if(l.obs)t.push(`   Obs.: ${l.obs}`)}
-  t.push('','*Retirada*',`Data: ${cli.cData?dataTxt(cli.cData):''}`,`Horário: ${cli.cHora||''}`);
+function texto(){const s=sinal(),S=C.sinal,t=[`Cliente: ${limpo(cli.cNome)}`,`Data: ${cli.cData?dataTxt(cli.cData):''}`,`Horário: ${cli.cHora||''}`];
   if(cli.cData&&cli.cHora&&prazo(cli.cData,cli.cHora)==='confirmar')t.push(`Menos de ${AG.antecedenciaHoras}h: aguardando confirmação da loja`);
-  t.push('',`*Total: ${din(total())}*`,`Pagamento: ${cli.pag}`);
+  t.push('','*Itens*');
+  sac.forEach((l,k)=>{const i=itens.get(l.id),ops=Object.entries(l.ops);
+    if(k&&(i.leva||itens.get(sac[k-1].id).leva))t.push(''); // separa os kits dos outros itens
+    t.push(`${i.un?quanto(i,l.qtd):l.qtd+'x'} ${i.cheio} - ${din(tot(i,l.ops,l.qtd))}`);
+    if(i.leva)t.push('',`Quantidade${l.qtd>1?' em cada kit':''}: ${Object.entries(i.leva).map(([k,v])=>`${v} ${LEVA[k][1]}`).join(', ')}`);
+    if(ops.length)t.push('',...ops.map(([g,e])=>`${g}: ${e.join(', ')}`));
+    if(l.obs)t.push(`Obs.: ${l.obs}`)});
+  t.push('',`*Total: ${din(total())}*`);
+  if(s)t.push(`Sinal para reservar: ${s}`);
+  // Com sinal, o cliente paga só o restante ao retirar.
+  const resto=s&&S.percentual?total()-Math.round(total()*S.percentual/100):0;
+  t.push(resto?`Pagamento do restante na retirada (${din(resto)}): ${cli.pag}`:`Pagamento ${s?'':'total '}na retirada: ${cli.pag}`);
   if(cli.pag==='Dinheiro')t.push(valor(cli.cTroco)?`Troco para ${din(valor(cli.cTroco))}`:'Não precisa de troco');
-  if(sinal())t.push(`Sinal para reservar: ${sinal()}`);
   return t.join('\n')}
 // O que falta em cada passo: [passo, campo, aviso]
 function falta(ate){
@@ -175,7 +180,7 @@ $('linhas').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),d=
 $('enviar').addEventListener('click',e=>{if(checa(3,e))setTimeout(()=>passo(4),300)});
 $('denovo').addEventListener('click',e=>checa(3,e));
 $('copiar').addEventListener('click',async()=>{const b=$('copiar'),t=b.textContent;try{await navigator.clipboard.writeText(texto());b.textContent='Copiado! Agora cole na conversa do WhatsApp'}catch{b.textContent='Não foi possível copiar'}setTimeout(()=>b.textContent=t,3500)});
-$('novo').onclick=()=>{sac=[];cod=novoCod();cli.outra=false;for(const c of ['cTroco','cData','cHora'])cli[c]='';$('cTroco').value='';$('dPed').close();P=1;tudo()};
+$('novo').onclick=()=>{sac=[];cli.outra=false;for(const c of ['cTroco','cData','cHora'])cli[c]='';$('cTroco').value='';$('dPed').close();P=1;tudo()};
 menu();tudo();
 
 /* ---------- data de abertura ---------- */
