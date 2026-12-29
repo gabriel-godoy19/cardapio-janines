@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Janine’s Kit Festa</title>
+<meta name="claude:search" content="Cardápio digital de kits festa, salgados, doces e bolos com pedido pelo WhatsApp. O cliente toca nas figuras, escolhe a quantidade, o dia e o horário de retirada e envia o pedido pronto. Visual preto e laranja com desenho em cada item e botões grandes. Digital menu, online ordering page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kits festa, salgados, doces e bolos. Monte seu pedido e envie pelo WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Passion+One:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header><div class="wrap topo">
+  <div><img id="logo" alt="Janine’s Buffet e Eventos" hidden><h1 id="nome"></h1><p id="desc"></p><p id="aviso" hidden></p></div>
+  <div id="arte" aria-hidden="true"></div>
+</div></header>
+<section id="breve" class="wrap ok" hidden><h2 id="breveT"></h2><p>Até lá, faça seu pedido pelo WhatsApp.</p><a class="cta zap" id="breveZ" target="_blank" rel="noopener">Falar com a gente no WhatsApp</a></section>
+<div id="aberto"><ol id="como" class="wrap"><li>Escolha</li><li>Marque o dia</li><li>Envie no WhatsApp</li></ol>
+<nav aria-label="Tipos de produto"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap"><div id="menu"></div>
+  <p class="ajuda"><b>Ficou com dúvida?</b> <a class="cta zap" id="ajuda" target="_blank" rel="noopener">Falar com a gente no WhatsApp</a></p></main></div>
+<footer><div class="wrap"><h2>Retirada na loja</h2><p id="retHoras"></p><p id="end"></p><p id="tel"></p><p id="regra"></p></div></footer>
+<button id="barra" type="button" hidden><span>Ver meu pedido</span><span id="bt"></span></button>
+
+<dialog id="dItem" aria-labelledby="iNome"><form id="fItem" novalidate>
+  <button type="button" class="x" data-fecha aria-label="Fechar">×</button>
+  <div class="corpo"><div id="iArte"></div><h2 id="iNome"></h2><p id="iPreco"></p><div id="iLeva"></div><div id="iOps"></div>
+    <div id="bQt"><h3 id="iPerg"></h3><div class="grade" id="iRap"></div><p class="sub" id="iDicaQ"></p></div>
+    <div class="qtd grande"><button type="button" id="iMenos" aria-label="Diminuir">−</button><output id="iQtd"></output><input id="iNum" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Quantidade de unidades" hidden><button type="button" id="iMais" aria-label="Aumentar">+</button></div>
+    <label for="iObs">Quer avisar algo? (opcional)</label><textarea id="iObs" rows="2" maxlength="300" placeholder="Ex.: escrever Feliz Aniversário no bolo"></textarea></div>
+  <div class="pe col"><p class="erro" id="iErro" role="alert"></p><button class="cta" id="iAdd"></button></div>
+</form></dialog>
+
+<dialog id="dOk" aria-labelledby="okT"><div class="corpo ok"><div id="okArte"></div><h2 id="okT">Colocado no pedido!</h2><p id="okNome"></p>
+  <button type="button" class="cta" id="okFim">Finalizar pedido</button><button type="button" class="cta clara" data-fecha>Escolher mais coisas</button></div></dialog>
+
+<dialog id="dPed" aria-labelledby="pTit"><form id="fPed" novalidate>
+  <button type="button" class="x" data-fecha aria-label="Fechar">×</button>
+  <h2 id="pTit" tabindex="-1"></h2>
+  <div class="corpo" id="pCorpo">
+    <section id="p1"><div id="linhas"></div></section>
+    <section id="p2"><label for="cNome">Seu nome</label><input id="cNome" autocomplete="name" maxlength="60">
+      <fieldset><legend>Que dia vai buscar?</legend><div class="grade" id="cDias"></div></fieldset>
+      <div id="bData"><label for="cData">Escolha a data</label><input id="cData" type="date"></div>
+      <fieldset id="fHora"><legend>Que horas?</legend><div class="grade" id="cHoras"></div></fieldset>
+      <p id="retNota" class="nota" hidden></p></section>
+    <section id="p3"><fieldset><legend>Como vai pagar?</legend><div class="grade g2" id="cPag"></div></fieldset>
+      <div id="bTroco"><label for="cTroco">Precisa de troco para quanto? (opcional)</label><input id="cTroco" inputmode="decimal" placeholder="Ex.: 100" maxlength="10"></div>
+      <div class="nota" id="resumo"></div><p id="sinal" class="nota" hidden></p></section>
+    <section id="p4"><div class="ok"><div id="fimArte"></div><p><b>Agora toque em enviar lá no WhatsApp.</b></p><p>Seu pedido só chega para nós depois disso.</p></div></section>
+  </div>
+  <div class="pe col"><p class="total" id="pTotal"></p><p class="erro" id="pErro" role="alert"></p>
+    <button class="cta" id="segue">Continuar</button>
+    <a class="cta zap" id="enviar" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+    <a class="cta zap" id="denovo" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+    <button type="button" class="liso" id="volta">Voltar</button>
+    <button type="button" class="liso" id="copiar">O WhatsApp não abriu? Copiar o pedido</button>
+    <button type="button" class="liso" id="novo">Já enviei, começar outro pedido</button></div>
+</form></dialog>
+<script src="cardapio.js"></script><script src="desenhos.js"></script><script src="app.js"></script>
+</body></html>
